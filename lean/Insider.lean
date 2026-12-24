@@ -31,3 +31,17 @@ import Insider.Main
 import Insider.Lemma6
 import Insider.Lemma7
 import Insider.Table
+import Insider.Full
+import Insider.Values.Table3
+import Insider.Values.Hidden
+import Insider.Values.Small
+import Insider.Chains.Several
+import Insider.Chains.Infimum
+import Insider.Chains.Three
+import Insider.Chains.Chain5
+import Insider.Chains.Chain6
+import Insider.Chains.Chain7
+import Insider.Four.Degree
+import Insider.Four.Chain
+import Insider.Four.ChainLink
+import Insider.Four.MaxRatio

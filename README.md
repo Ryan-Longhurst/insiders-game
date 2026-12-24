@@ -4,7 +4,7 @@ How should someone with inside information trade without giving it away?
 
 This repository has exact solutions of a small repeated bidding game, and computer checks for a proof about how quickly an insider's advantage settles down as the game gets longer.
 
-> **Status.** The exact solutions and the numerical ranges below can be checked in seconds. The convergence result is written up in [the draft paper](paper/insider.pdf). Its main theorem has been **checked by the proof assistant [Lean](lean/README.md)**, but **no mathematician has reviewed the work yet**. The search for earlier work is also unfinished: the full text of Sandomirskaia (2017) has not been read.
+> **Status.** The results are written up in [the paper](paper/insider.pdf). Every theorem and table in it has been **checked by the proof assistant [Lean](lean/README.md)**. The paper has not been refereed. One earlier paper, Sandomirskaia (2017), could be read only in abstract, so what we say about it rests on the abstract and on two surveys.
 
 ## Check it yourself
 
@@ -24,7 +24,7 @@ To run every quick check and get a pass or fail table (well under a minute, Pyth
 
 ### The Lean proofs
 
-[Lean](https://lean-lang.org) is a program that checks every step of a proof. The folder `lean/` holds machine-checked proofs of the main theorem, the exact one-round identity behind it, the three-bid case and the ranges for r_m below. It also proves that V_n is the value of the actual game with strategies. The [README there](lean/README.md) lists what is and is not covered, and how to build it. Lean cannot tell whether its definitions match the paper, so that comparison is still left to a reader.
+[Lean](https://lean-lang.org) is a program that checks every step of a proof. The folder `lean/` holds machine-checked proofs of every theorem in the paper, the exact solutions, the ranges for r_m below and the insider strategies for 5, 6 and 7 bids. It also proves that V_n is the value of the actual game with strategies. The [README there](lean/README.md) matches each result to its Lean theorem, says what is not covered, and explains how to build it. Lean cannot tell whether its definitions match the paper, so that comparison is still left to a reader.
 
 ## The game
 
@@ -32,7 +32,7 @@ A share is worth either 0 or m. The insider knows which. The opponent only knows
 
 In each of n rounds, both players bid a whole number from 0 to m-1 at the same time. The higher bidder buys one share from the other at their own bid. Equal bids mean no trade. One player's gain is the other's loss.
 
-- **Both bids are announced after every round.** This matters: in small cases we solved with losing bids hidden, the insider earned more.
+- **Both bids are announced after every round.** This matters. With 4 bids, 2 rounds and p = 1/2, hiding the losing bid would raise the insider's profit from 113/90 (about 1.256) to exactly 13/10.
 - The share's worth stays secret until the end.
 - Profits are added up over the rounds, and there is no limit on how much either player can buy or sell.
 
@@ -64,7 +64,7 @@ A **certificate** is this same argument written out for every p and every number
 | 4 | 1 to 8 | about 1.938349395432 |
 | 5 | 1 to 5 | about 2.326702229218 |
 
-The certificates hold exact fractions for **every** p, not only p = 1/2. The three-bid game was already solved for every number of rounds by V. Kreps (2009). It is here as a test case, and our values match the published ones.
+The certificates hold exact fractions for **every** p, not only p = 1/2. Lean has checked all of them. The three-bid game was already solved for every number of rounds by V. Kreps (2009). It is here as a test case, and our values match the published ones.
 
 ### How fast the value settles
 
@@ -74,7 +74,7 @@ As n grows, V_n(p) rises towards a known limit W(p). At p = k/m the limit is k(m
 
 The rate is the eigenvalue of a one-round operator L. Given a function that describes the gap, L(gap)(p) is the smallest average gap the insider can leave after one round, using only plans that lose nothing against W in that round. The rate is the factor by which L shrinks its own positive eigenfunction.
 
-**Certified by computer.** The inequalities behind these ranges are checked in exact fractions by `verify_rates.py`. The step from those inequalities to the rate uses the written proof. The ranges are also proved in Lean from start to finish.
+**Certified by computer.** The inequalities behind these ranges are checked in exact fractions by `verify_rates.py`. The ranges are also proved in Lean from start to finish.
 
 | Bids m | r_m is at least | r_m is at most | cos(pi/m) |
 |---|---|---|---|
@@ -86,8 +86,8 @@ The rate is the eigenvalue of a one-round operator L. Given a function that desc
 
 - **Three bids.** The rate is (sqrt(3)-1)/2. This follows from Kreps (2009) and is not new.
 - **The last column is not new either.** Sandomirskaia (2014, 2017) showed that the gap is at most a constant times cos(pi/m)^n.
-- **Four bids.** The rate is a root of a polynomial of degree 24 that cannot be factorised, so it has no formula as simple as the three-bid one.
-- **Five to seven bids.** `scripts/chains.py` certifies explicit insider strategies whose rates lie inside the ranges above. They use 8, 23 and 42 beliefs. Neither these nor the exact four-bid rate is checked in Lean.
+- **Four bids.** The rate is 0.659837372717374561..., a root of a polynomial of degree 24 that cannot be factorised. So it has no formula as simple as the three-bid one. This is proved in Lean.
+- **Five to seven bids.** `scripts/chains.py` certifies explicit insider strategies whose rates lie inside the ranges above. They use 8, 23 and 42 beliefs. Lean has checked strategies whose beliefs are fractions extremely close to these, with the same rates to 15 decimals.
 
 ### Not proved
 
@@ -124,14 +124,14 @@ The checks with guaranteed error bounds rely on [python-flint](https://github.co
 | `src/` | The code that makes the certificates: `exact.py`, `operator_l.py`, `make_rates.py`. You do not need to trust it |
 | `scripts/` | The checks listed above |
 | `tests/` | The test suite |
-| `lean/` | Machine-checked proofs of the main results, in Lean 4 |
-| `paper/` | The draft paper: `insider.pdf` and its LaTeX source |
+| `lean/` | Machine-checked proofs of all the results, in Lean 4 |
+| `paper/` | The paper: `insider.pdf` and its LaTeX source |
 
 To solve a game yourself, for example m = 4 with 8 rounds: `python src/exact.py 4 8`.
 
 ## Use of AI
 
-The code, the calculations, the proofs and the first drafts, including this page, were produced with Claude (Anthropic). That is one reason the checkers are short, separate from the solver, and easy to run. Separate Claude sessions refereed the proofs and the paper. They found no wrong theorem, but they did find gaps in the write-up, which have been fixed. The Lean proofs were also written by Claude, but Lean itself checks them. That check also caught a missing condition in one lemma, since corrected. None of this replaces a review by a mathematician, which has not happened yet.
+The code, the calculations, the proofs and the first drafts, including this page, were produced with Claude (Anthropic). That is one reason the checkers are short, separate from the solver, and easy to run. Separate Claude sessions refereed the proofs and the paper. They found no wrong theorem, but they did find gaps in the write-up, which have been fixed. The Lean proofs were also written by Claude, but Lean itself checks them. That check also caught a missing condition in one lemma, since corrected. Lean cannot judge whether the results are new or interesting, and no mathematician has refereed the paper.
 
 ## How to cite
 

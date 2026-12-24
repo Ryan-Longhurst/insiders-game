@@ -12,7 +12,7 @@ All numbers are exact fractions written as text, except the approximate beliefs 
 - `plans`: for each inner node, the insider's plan as `[bid, node reached, chance]`, seen from the interval [k, k+1].
 
 **`chains/`**, checked by `scripts/chains.py`. Beliefs are measured by x = m * p.
-- `x`: the belief, exact if it is a whole number and otherwise to about 16 digits.
+- `x`: the belief, exact if it is a whole number and otherwise approximate (written with about 16 digits, of which at least 8 are right). The checker works it out again.
 - `bids`: pairs of a bid and the belief it leads to, by position in the list. `"0"` and `"m"` mean that the share's worth has been revealed.
 
 The chains came from a long floating-point search that is not included. The check does not depend on how they were found.

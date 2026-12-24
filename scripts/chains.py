@@ -5,8 +5,9 @@ is 0, m, or another belief in the chain. Playing the chain in every round gives 
 shrinks like rho^n, where rho is the top eigenvalue of the matrix of moves. So rho is an upper
 end for the true rate r_m.
 
-The files in certificates/chains say which bid leads to which belief, and give each belief to
-about 16 digits. They came from a floating-point search. This script proves the rest in ball
+The files in certificates/chains say which bid leads to which belief, and give each belief
+approximately (written with about 16 digits, of which at least 8 are right). They came from a
+floating-point search. This script works the beliefs out again and proves the rest in ball
 arithmetic (python-flint), where each number carries a guaranteed error bound:
   * exact beliefs exist close to the listed ones. Working out each belief from its destinations
     is a continuous map. It sends a small box into itself, so by Brouwer's theorem it has a fixed
