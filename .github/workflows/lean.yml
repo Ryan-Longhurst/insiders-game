@@ -1,0 +1,28 @@
+name: lean
+
+on:
+  push:
+    paths: ["lean/**", ".github/workflows/lean.yml"]
+  pull_request:
+    paths: ["lean/**", ".github/workflows/lean.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean, fetch Mathlib and check every proof
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+      - name: Only the three standard axioms are used
+        working-directory: lean
+        run: |
+          lake env lean AxiomCheck.lean | tee axioms.txt
+          test "$(grep -c 'depends on axioms' axioms.txt)" -ge 55
+          ! tr '\n' ' ' < axioms.txt | grep -oE '\[[^]]*\]' | tr -d '[]' | tr ',' '\n' | tr -d ' ' | grep -vxE 'propext|Classical.choice|Quot.sound'

@@ -11,6 +11,8 @@
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{question}{Question}
+\theoremstyle{plain}
+\newtheorem*{reclemma}{Recursion lemma}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
 \newcommand{\K}{\mathcal K}
@@ -19,41 +21,41 @@
 \DeclareMathOperator{\dist}{dist}
 \title{How fast must an insider give the game away?\\[4pt]\large The exact rate of convergence in repeated bidding games}
 \author{Ryan Longhurst}
-\date{Draft, 24 December 2026. Not yet reviewed.}
+\date{Draft, 24 December 2026. Not yet reviewed by a mathematician.}
 \begin{document}
 \maketitle
 \begin{abstract}
 \noindent
-A share is worth $0$ or $m$. An insider knows which; an opponent knows only the probability. For $n$ rounds both bid a whole number from $0$ to $m-1$, and the higher bidder buys one share from the other at their own bid. The value $V_n$ of this zero-sum game is known to converge to an explicit limit, with an error of order at most $\cos(\pi/m)^n$. We find the true order for every $m\ge3$. The error lies between two positive constant multiples of $r_m^n$, where $r_m$ is the eigenvalue of an explicit one-round minimisation operator, and $r_m<\cos(\pi/m)$. The main step is an exact identity: near the limit, one round of the game acts on the error as this operator, with no remainder. For $m=3$ we recover the known rate $1/(1+\sqrt3)$. For $m=4$ the rate is $0.659837\ldots$, an algebraic number of degree $24$. We give certified values for $m\le7$, and exact solutions for up to $10$, $8$ and $5$ rounds when $m=3$, $4$ and $5$.
+A share is worth $0$ or $m$. An insider knows which; an opponent knows only the probability. For $n$ rounds both bid a whole number from $0$ to $m-1$, and the higher bidder buys one share from the other at their own bid. The value $V_n$ of this zero-sum game is known to converge to an explicit limit, with an error of order at most $\cos(\pi/m)^n$. We find the true order for every $m\ge3$. The error lies between two positive constant multiples of $r_m^n$, where $r_m$ is the eigenvalue of an explicit one-round minimisation operator, and $r_m<\cos(\pi/m)$. The main step is an exact identity: near the limit, one round of the game acts on the error as this operator, with no remainder. For $m=3$ we recover the known rate $1/(1+\sqrt3)$. For $m=4$ the rate is $0.659837\ldots$, an algebraic number of degree $24$. We give certified values for $m\le7$, and exact solutions for up to $10$, $8$ and $5$ rounds when $m=3$, $4$ and $5$. The main theorem has been checked by the proof assistant Lean.
 \end{abstract}
 
 \section{Introduction}
 
 Someone who knows what a share is really worth would like to trade on that knowledge, but every trade gives some of it away. The simplest model in which this tension can be studied exactly is the discrete bidding game of De Meyer and Marino \cite{DMM} and Domansky \cite{Dom}, which followed the continuous model of De Meyer and Moussa Saley \cite{DMS}.
 
-\paragraph{The game.} Fix a whole number $m\ge2$. A share is worth $m$ with probability $p$ and $0$ otherwise. The insider is told which; the opponent knows only $p$. In each of $n$ rounds both players bid a whole number in $\{0,\dots,m-1\}$ at the same time. The higher bidder buys one share from the other at their own bid, and equal bids mean no trade. After each round both bids are announced, including the losing one. The worth of the share is revealed only at the end. There is no limit on cash or on the number of shares held, and both players know $p$ and the rules. The insider maximises the expected total profit over the $n$ rounds, and the opponent minimises it. Let $V_n$ be the value. The announcement rule matters: if losing bids stayed hidden, the insider could sometimes earn more.
+\paragraph{The game.} Fix a whole number $m\ge2$. A share is worth $m$ with probability $p$ and $0$ otherwise. The insider is told which; the opponent knows only $p$. In each of $n$ rounds both players bid a whole number in $\{0,\dots,m-1\}$ at the same time. The higher bidder buys one share from the other at their own bid, and equal bids mean no trade. After each round both bids are announced, including the losing one. The worth of the share is revealed only at the end. There is no limit on cash or on the number of shares held, and both players know $p$ and the rules. The insider maximises the expected total profit over the $n$ rounds, and the opponent minimises it. Let $V_n$ be the value. The announcement rule matters: if losing bids stayed hidden, the insider could sometimes earn more. (For $m=4$, $n=2$ and $p=\frac12$ the value would rise from $113/90\approx1.256$ to about $1.3$.)
 
 \paragraph{What was known.} Write $x=mp$ for the expected worth of the share, so $0\le x\le m$. The values $V_n$ increase to
 \begin{equation}\label{W}
 W(x)=\tfrac12k(m-k)\ \text{ at whole numbers }x=k,\quad\text{and linear in between}
 \end{equation}
-\cite{DMM,Dom}. For $m=2$ one round is enough. For $m=3$, V.~Kreps \cite{Kreps09} solved the game for every $n$; her formula gives an error of exact order $(1+\sqrt3)^{-n}$. One-round games were solved for every $m$ by Sandomirskaia and Domansky \cite{SD}. For general $m$, Sandomirskaia \cite{San14,San17} showed that
+\cite{DMM,Dom}. For $m=2$ one round is enough. For $m=3$, V.~Kreps \cite{Kreps09} solved the game for every $n$; her formula gives an error of exact order $(1+\sqrt3)^{-n}$. One-round games were solved for every $m$ by Sandomirskaia and Domansky \cite{SD}. For general $m$, Sandomirskaia \cite{San14,San17} showed (see also the survey \cite[Section 5]{DKS}) that
 \begin{equation}\label{cos}
 \sup_x\,(W-V_n)(x)=O\bigl(\cos(\pi/m)^n\bigr),
 \end{equation}
-by letting the insider use the strategy that is optimal in the game of unlimited length (see also the account in \cite[Section 5.1]{Kreps19}). Kreps's survey \cite[Section 4]{Kreps19} describes the $n$-round game as open beyond the cases above. We are not aware of exact values for $m\ge4$ and $n\ge2$, of any lower bound on the error of exponential order for $m\ge4$, or of the exact rate for any $m\ge4$.
+by letting the insider use the strategy that is optimal in the game of unlimited length (see also the account in \cite[Section 5.1]{Kreps19}). Kreps's survey \cite[Section 4]{Kreps19} describes the $n$-round game as open beyond the cases above. We are not aware of exact values for $m\ge4$ and $n\ge2$, of any lower bound on the error of exponential order for $m\ge4$, or of the exact rate for any $m\ge4$. We have not been able to consult the full text of \cite{San17}. What we say about it rests on its abstract and on the account in \cite[Section 5.1]{Kreps19}.
 
 \paragraph{Main result.} In Section~\ref{sec:L} we define an operator $L$ on functions of the belief $x$. It asks a one-round question: among the insider's plans that lose nothing against $W$, which one minimises the expected value of a given function at the next belief?
 
 \begin{theorem}\label{main}
-For every $m\ge3$ there are a number $r_m\in(0,1)$ and a continuous function $\varphi$, positive on $(0,m)$, with $L\varphi=r_m\varphi$, and constants $c,C>0$ such that
+For every $m\ge3$ there are a number $r_m\in(0,1)$ and a Lipschitz function $\varphi$ on $[0,m]$, zero at the ends, convex between whole numbers and positive on $(0,m)$, with $L\varphi=r_m\varphi$, and constants $c,C>0$ such that
 \[
 c\,r_m^n\,\varphi(x)\ \le\ W(x)-V_n(x)\ \le\ C\,r_m^n\,\varphi(x)\qquad\text{for all }n\ge1,\ 0\le x\le m.
 \]
-Moreover $r_m<\cos(\pi/m)$. So the bound \eqref{cos} is never sharp.
+Moreover $r_m<\cos(\pi/m)$, so the bound \eqref{cos} is never sharp.
 \end{theorem}
 
-In particular $\lim_n (W-V_n)(x)^{1/n}=r_m$ at every belief strictly between $0$ and $m$. The proof does not assume that $V_n\to W$, so it gives a new proof of that too. We do not know whether $(W-V_n)/r_m^n$ converges, whether $\varphi$ is unique up to scale, or a closed formula for $r_m$ when $m\ge5$. Table~\ref{tab:r} gives the rates for small $m$.
+In particular $\lim_n (W-V_n)(x)^{1/n}=r_m$ at every belief strictly between $0$ and $m$. For $m=3$ it was already known that \eqref{cos} is not sharp: the two rates are compared in \cite[Section 5]{DKS}. The proof does not assume that $V_n\to W$, so the paper is self-contained on this point. (Convergence alone needs only $TW\le W$, Corollary~\ref{both}(a) and Lemma~\ref{bounds}. This is in essence the known argument, and it also gives \eqref{cos}.) We do not know whether $(W-V_n)/r_m^n$ converges, whether $\varphi$ is unique up to scale, or a closed formula for $r_m$ when $m\ge5$. Table~\ref{tab:r} gives the rates for small $m$.
 
 \begin{table}[ht]\centering
 \begin{tabular}{ccccc}\toprule
@@ -77,11 +79,22 @@ A \emph{plan} at belief $x$ consists of chances $w_i\ge0$ for the bids $i=0,\dot
 \[
 g_j=\sum_{i>j}w_i(X_i-i)+\sum_{i<j}w_i(j-X_i).
 \]
-As usual for repeated games with one informed player \cite{AM}, $V_0=0$ and $V_{n+1}=TV_n$, where
+Let
 \begin{equation}\label{T}
 Tf(x)=\max_{\text{plans at }x}\Bigl[\min_jg_j+\sum_iw_if(X_i)\Bigr].
 \end{equation}
-$T$ is monotone: $f\le g$ gives $Tf\le Tg$. Each $V_n$ is concave.
+$T$ is monotone: $f\le g$ gives $Tf\le Tg$. The next lemma is standard for repeated games with one informed player \cite{AM}. We include a proof because everything rests on it.
+
+\begin{reclemma}
+$V_0=0$ and $V_{n+1}=TV_n$. Each $V_n$ is concave and continuous, with $V_n(0)=V_n(m)=0$.
+\end{reclemma}
+\begin{proof}
+The $n$-round game is finite, so it has a value, and this is the maximum over insider strategies of the profit against a best reply. The profit of a fixed pair of strategies is affine in $x$, with slope bounded over all pairs. So $V_n$ is continuous, and the maximum in \eqref{T} is attained for $f=V_n$.
+
+Let the insider open with a plan at $x$ and, after bid $i$, play optimally in the $n$-round game at $X_i$. This earns at least $\min_jg_j+\sum w_iV_n(X_i)$. So $V_{n+1}\ge TV_n$. Conversely, fix any insider strategy. Its first round is a plan. Let the opponent bid a $j$ that minimises $g_j$ and, after seeing bid $i$, reply optimally to the rest of the strategy, which is a strategy in the $n$-round game at $X_i$. The insider then earns at most $\min_jg_j+\sum w_iV_n(X_i)\le TV_n(x)$. So $V_{n+1}\le TV_n$.
+
+If $f$ is concave, so is $Tf$: mix a plan at $x$ and a plan at $x'$, merging equal bids. The $g_j$ are linear in the pairs $(w_i,w_iX_i)$, a minimum of linear functions is concave, and merging does not lower $\sum w_if(X_i)$. At $x=0$ all beliefs are $0$, and always bidding $0$ earns at least $0$; at $x=m$ the same is true of always bidding $m-1$. So $V_n\ge0$ at both ends. The opposite inequalities follow from $V_n\le W$, which is proved after Lemma~\ref{D} and uses only $V_{n+1}=TV_n$.
+\end{proof}
 
 If the opponent mixes with chances $y=(y_0,\dots,y_{m-1})$, bidding $i$ at belief $X$ earns the insider
 \[
@@ -101,7 +114,7 @@ The mix $y$ here may be chosen separately for each belief $x$. It is a device fo
 \begin{lemma}\label{D}
 Fix $k$, let $\ell_k$ be the line that agrees with $W$ on $I_k$, and let $D=\ell_k-W$. Then, with $I_i$ ignored if $i\notin\{0,\dots,m-1\}$,
 \begin{enumerate}[label=(\alph*),nosep]
-\item $D-h^{e_k}_i\ge\dist(\cdot,I_i)$ for $i\in\{k-1,k,k+1\}$, with equality to $0$ on $I_i$;
+\item $D-h^{e_k}_i\ge\dist(\cdot,I_i)$ for $i\in\{k-1,k,k+1\}$, and the left side is $0$ on $I_i$;
 \item $D-h^{e_k}_i\ge\dist(\cdot,I_{k-1})$ for $i\le k-2$;
 \item $D-h^{e_k}_i\ge1+\dist(\cdot,I_{k+1})$ for $i\ge k+2$.
 \end{enumerate}
@@ -114,7 +127,7 @@ With $f=W$ and $y=e_k$, Lemma~\ref{cert} gives $TW\le W$. Hence $V_n\le W$ for a
 
 \section{One round near the limit}\label{sec:L}
 
-Let $\K$ be the set of continuous $\varphi\ge0$ on $[0,m]$ that vanish at $0$ and $m$ and are convex on each $I_k$. The errors $W-V_n$ belong to $\K$, because $W$ is linear on each $I_k$ and $V_n$ is concave.
+Let $\K$ be the set of continuous $\varphi\ge0$ on $[0,m]$ that vanish at $0$ and $m$ and are convex on each $I_k$. The errors $W-V_n$ belong to $\K$, because $V_n\le W$, $W$ is linear on each $I_k$, and $V_n$ is concave, continuous and zero at $0$ and $m$.
 
 \begin{definition}
 Let $x=k+z\in I_k$ with $0\le z\le1$. A \emph{lossless plan} at $x$ uses only those of the bids $k-1,k,k+1$ that exist, with chances $A,B,C$ and beliefs
@@ -128,6 +141,8 @@ Au&\le1-z.\tag{P2}\label{P2}
 \end{align}
 For $\varphi\in\K$ let $L\varphi(x)$ be the minimum of $A\varphi(k-u)+B\varphi(k+s)+C\varphi(k+1+v)$ over lossless plans at $x$.
 \end{definition}
+
+A few other plans also lose nothing against $W$, for example some that bid below $k-1$. They never do better, by Theorem~\ref{exact}, so we leave them out.
 
 By convexity on each $I_i$, nothing changes if a bid may lead to several beliefs in its own interval. In that form plans are probability measures on the disjoint union of the intervals, which is compact and convex, and the constraints are linear. We use whichever form is convenient. When $k=0$ there is no bid $k-1$, and when $k=m-1$ there is no bid $k+1$; in both cases \eqref{P1} and \eqref{P2} follow from the other conditions, so the plan is a free split of $x$ between the two available intervals.
 
@@ -152,13 +167,13 @@ Staying put ($B=1$, $s=z$) is lossless, so $L\varphi\le\varphi$. Monotonicity, h
 \end{proof}
 
 \begin{lemma}[Duality]\label{dual}
-Let $1\le k\le m-2$ and $z\in[0,1]$. Then $L\varphi(k+z)$ is the maximum of $\lambda(z)$ over affine $\lambda$ and $a,b\ge0$ with
+Let $\varphi\in\K$ be Lipschitz, with maximum $M$ and Lipschitz constant $\Lam$. Let $1\le k\le m-2$ and $z\in[0,1]$. Then $L\varphi(k+z)$ is the maximum of $\lambda(z)$ over affine $\lambda$ and $a,b\ge0$ with
 \begin{align}
 \varphi(k+t)&\ge\lambda(t)+b+at&&(-1\le t\le0),\tag{D$-$}\label{Dm}\\
 \varphi(k+t)&\ge\lambda(t)+at+b(1-t)&&(0\le t\le1),\tag{D$0$}\label{Dz}\\
 \varphi(k+t)&\ge\lambda(t)+b(1-t)&&(1\le t\le2).\tag{D$+$}\label{Dp}
 \end{align}
-For $k=0$ and $k=m-1$ the same holds with $a=b=0$ and only the intervals that exist. If $\varphi$ has maximum $M$ and Lipschitz constant $\Lam$, the maximum is attained with $a\le M$, $b\le M+\Lam$, $\lambda\le M$ on $[0,1]$, and $|\text{slope of }\lambda|\le2M+\Lam$.
+For $k=0$ and $k=m-1$ the same holds with $a=b=0$ and only the intervals that exist. The maximum is attained with $a\le M$, $b\le M+\Lam$, $\lambda\le M$ on $[0,1]$, and $|\text{slope of }\lambda|\le2M+\Lam$.
 \end{lemma}
 \begin{proof}
 \emph{Weak duality.} Averaging the constraints over a lossless plan bounds its cost below by
@@ -182,10 +197,12 @@ Suppose $b>M+\Lam$ and let $d=b-M-\Lam$. Replace $b$ by $b-d$ and $\lambda(t)$ b
 By \eqref{Dz} at $0$ and $1$, $\lambda(0),\lambda(1)\le M$. If the slope is $-S<0$, then $\lambda(0)\ge0$ and \eqref{Dm} at $t=-1$ gives $S\le M+a\le2M$. If it is $S>0$, then $\lambda(1)\ge0$ and \eqref{Dp} at $t=2$ gives $S\le M+b\le2M+\Lam$. The bounded feasible set is compact, so the maximum is attained. For $k=0$ and $z>0$, $\lambda(0)\le0\le\lambda(z)$, so the slope is at least $0$; and $\lambda(1)\ge0$, $\lambda(2)\le M$ bound it by $M$. At $z=0$ take $\lambda=0$. The case $k=m-1$ is the same with the two ends exchanged.
 \end{proof}
 
+The Lipschitz condition cannot be dropped. If $\varphi$ has a vertical tangent at a whole number, the supremum of $\lambda(z)$ need not be attained. Weak duality holds for every $\varphi\in\K$.
+
 The next result is the heart of the paper. The operator $L$ is not just the derivative of $T$ at $W$: for small errors it is exact.
 
 \begin{theorem}\label{exact}
-Let $\varphi\in\K$ have maximum $M$ and Lipschitz constant $\Lam$. For $0\le\eps\le1/(4M+3\Lam)$,
+Let $\varphi\in\K$, not identically $0$, have maximum $M$ and Lipschitz constant $\Lam$. For $0\le\eps\le1/(4M+3\Lam)$,
 \[
 T(W-\eps\varphi)=W-\eps L\varphi .
 \]
@@ -244,7 +261,7 @@ For the second claim, split a whole number $j$ to $j\pm1$ with chance $\frac12$ 
 \end{proof}
 
 \begin{lemma}\label{slopes}
-Let $\varphi\in\K$ have maximum $M$, let $R_k$ be its slope at the right end of $I_k$, and put $R_{-1}=0$. Then $L\varphi$ has slope at least $-3M$ at the left end of each $I_k$, and at most $M+\max(R_{k-1},0)$ at the right end.
+Let $\varphi\in\K$ have maximum $M$, let $R_k$ be its slope at the right end of $I_k$, and put $R_{-1}=0$. (Slopes at the ends of $I_k$ may be infinite.) Then $L\varphi$ has slope at least $-3M$ at the left end of each $I_k$, and at most $M+\max(R_{k-1},0)$ at the right end.
 \end{lemma}
 \begin{proof}
 \emph{Left end.} For $k=0$ the slope is at least $0$. For $k\ge1$ take an optimal plan at $k+z$ with $0<z\le\frac12$. By \eqref{P1}, $C\le z$. Remove bid $k+1$ and rescale. The average is now $k+q$ with $0\le q\le z/(1-z)$, by \eqref{P1} again. Mix with the point $k-1$, given weight $q/(1+q)\le z$. The result splits $k$ between $I_{k-1}$ and $I_k$, so $L\varphi(k)\le L\varphi(k+z)/(1-z)+zM\le L\varphi(k+z)+3Mz$.
@@ -279,6 +296,8 @@ w(X)\ge w(x^*)+c(X-x^*)
 for every $X\le k+2$. Inside the window this is the choice of $x^*$. For $l+h<X\le k+2$ the left side is at least $c_3(X-l)-q$ and the right side at most $4q+c(X-l)$; the difference is at least $ch-5q\ge0$. For $X<l-h$ the right side is at most $4q-ch\le0\le w(X)$. Since $x^*<k+1$, a lossless plan from $x^*$ reaches only $X\le k+2$. Averaging gives $Lw(x^*)\ge w(x^*)$, which contradicts $Lw<w$.
 
 Now suppose $l'<m$, and let $l'\in(k,k+1]$. The argument is the same with left and right exchanged, because it used only three facts: plans keep the average, a belief in $I_k$ moves only within $I_{k-1}\cup I_k\cup I_{k+1}$, and $\varphi>0$ on the relevant neighbouring interval. For the last, $\varphi>0$ on $[k-1,l')$: if $l'>j+1$ then $k-1\ge j>l$, and if $l'\le j+1$ then $k-1=j-1>l$.
+
+In detail: if $\varphi$ had zero slope at $l'$ from the left, lines of support at $y<l'$ close to $l'$ would lie below $\varphi$ on $I_{k-1}$, on $I_k$ and to the right of $l'$, which gives $L\varphi(y)\ge\varphi(y)$ as in (ii). So $\varphi(X)\ge c_3(l'-X)$ on $[k-1,l']$ for some $c_3>0$. Now minimise $w(X)+cX$ near $l'$. For small $q$ the minimiser $x^*$ exceeds $k$, so a lossless plan from $x^*$ reaches only $X\ge k-1$, and the line of slope $-c$ through $(x^*,w(x^*))$ is below $w$ there. Averaging gives $Lw(x^*)\ge w(x^*)$ again.
 \end{proof}
 
 \begin{proposition}\label{strict}
@@ -300,13 +319,13 @@ Let $r$, $\varphi$ be as in Theorem~\ref{eigen}. The left inequality is Corollar
 
 \section{Belief chains}\label{sec:chains}
 
-Theorem~\ref{main} can be restated in terms of ordinary Markov chains. A \emph{chain} is a finite non-empty set $F\subset(0,m)$ with a lossless plan at each point of $F$ whose beliefs lie in $F\cup\{0,m\}$; here we let a bid lead to several beliefs in its interval, which the insider can arrange with a private lottery. Let $P$ be the matrix of moves within $F$. An insider who follows the chain has an error governed by the top eigenvalue of $P$: the chance that the truth has not yet come out shrinks at that rate.
+Theorem~\ref{main} can be restated in terms of ordinary Markov chains. A \emph{chain} is a finite non-empty set $F\subset(0,m)$ with a lossless plan at each point of $F$ whose beliefs lie in $F\cup\{0,m\}$; here we let a bid lead to several beliefs in its interval. (The insider can play as if a lottery had been announced: hiding its outcome from the opponent can only help.) Let $P$ be the matrix of moves within $F$. An insider who follows the chain has an error governed by the top eigenvalue of $P$: the chance that the truth has not yet come out shrinks at that rate.
 
 \begin{theorem}\label{inf}
 The top eigenvalue of every chain is at least $r_m$, and $r_m$ is the infimum over chains.
 \end{theorem}
 \begin{proof}
-On $F$ we have $P\varphi\ge L\varphi=r_m\varphi$ and $\varphi>0$, which gives the first claim. For the second, let $\varphi_h$ agree with $\varphi$ on a grid of step $h$ that contains the whole numbers, and be linear in between. Then $\varphi_h\in\K$ and $\varphi\le\varphi_h$. We claim $\varphi_h\le(1+O(h))\varphi$. On $[1,m-1]$ this holds because $\varphi$ is Lipschitz and bounded below. On $I_0$, $r_m\varphi$ is the convex envelope of $\varphi$ on $[0,2]$, whose slope $r_m\varphi'(0)$ at $0$ is less than $\varphi'(0)$. As $\varphi(X)/X\ge\varphi'(0)$ on $(0,1]$, the first segment of the envelope ends in $[1,2]$. So $\varphi$ is linear on $I_0$, and $\varphi_h=\varphi$ there. The same holds on $I_{m-1}$. For $\varphi_h$ an optimal lossless plan can be moved to grid points at no cost. This gives a chain with $P\varphi_h=L\varphi_h\le(1+O(h))r_m\varphi_h$, whose top eigenvalue is at most $(1+O(h))r_m$.
+On $F$ we have $P\varphi\ge L\varphi=r_m\varphi$ and $\varphi>0$, which gives the first claim. For the second, let $\varphi_h$ agree with $\varphi$ on a grid of step $h$ that contains the whole numbers, and be linear in between. Then $\varphi_h\in\K$ and $\varphi\le\varphi_h$. We claim $\varphi_h\le(1+O(h))\varphi$. On $[1,m-1]$ this holds because $\varphi$ is Lipschitz and bounded below. On $I_0$, $r_m\varphi=L\varphi$ is the convex envelope of $\varphi$ on $[0,2]$, because plans there are free splits. On $(0,1]$ we have $r_m\varphi<\varphi$, so the envelope does not touch $\varphi$ there. A convex envelope is linear on any interval where it does not touch the function. So $\varphi$ is linear on $I_0$, and $\varphi_h=\varphi$ there. The same holds on $I_{m-1}$. For $\varphi_h$ an optimal lossless plan can be moved to grid points at no cost. This gives a chain with $P\varphi_h=L\varphi_h\le(1+O(h))r_m\varphi_h$, whose top eigenvalue is at most $(1+O(h))r_m$.
 \end{proof}
 
 \begin{question}
@@ -351,15 +370,15 @@ $[2,3]$ & bid $2$\\\bottomrule
 In each row take $\ell$ to be the line that equals $W-\eps\rho\varphi$ on that interval. The conditions of Lemma~\ref{cert} for $f=W-\eps\varphi$ are linear in $X$ between the listed points and linear in $\eps$. So they reduce to $120$ inequalities between numbers in $\mathbb Q(\sqrt3)$, which we checked exactly by computer, along with $V_1\le W-(1-\frac1{\sqrt3})\rho\varphi$. Induction as in Corollary~\ref{both}(b) finishes the proof.
 \end{proof}
 
-The rate is not new: it follows from the closed formula of Kreps \cite{Kreps09}, in which $W-V_n$ at $x=2$ is $1/(3\delta_{n-1})$ with $\delta_0=0$, $\delta_1=2$ and $\delta_{n+1}=2(\delta_n+\delta_{n-1})$. The proposition shows how the general method works in the smallest case.
+The rate is not new: it follows from the closed formula of Kreps \cite{Kreps09}, in which $W-V_n$ at $x=2$ is $1/(3\delta_{n-1})$ for $n\ge2$, with $\delta_0=0$, $\delta_1=2$ and $\delta_{n+1}=2(\delta_n+\delta_{n-1})$. Nor is the belief $\sqrt3$: it is the limit of the beliefs through which her optimal insider moves. The proposition shows how the general method works in the smallest case.
 
 \section{Four bids}
 
-Let $C=1+\sqrt3$, let $A=1.7408800441\ldots$ be the root in $(1.74,1.742)$ of
+In this section $A,B,C,D,E$ are beliefs, not the chances of the definition in Section~\ref{sec:L}. Let $C=1+\sqrt3$, let $A=1.7408800441\ldots$ be the root in $(1.74,1.742)$ of
 \begin{equation}\label{A}
 2A^6-10A^5-9A^4+82A^3-54A^2-100A+92=0,
 \end{equation}
-and let $D=A(2A-3)/(A^2-A-1)=2.8941853107\ldots$ The four beliefs $1,A,C,D$ form a chain, shown in Table~\ref{tab:four}.
+and let $D=A(2A-3)/(A^2-A-1)=2.8941853107\ldots$ The formula for $D$ makes both \eqref{P1} and \eqref{P2} equalities at $A$. Equation \eqref{A} then says that the plan at $D$, with both constraints tight, has average belief $D$. The four beliefs $1,A,C,D$ form a chain, shown in Table~\ref{tab:four}.
 
 \begin{table}[ht]\centering
 \begin{tabular}{lll}\toprule
@@ -379,10 +398,22 @@ For $m=4$, $r_4=0.659837372717374561778298924501\ldots$ is the top eigenvalue of
 \]
 \end{theorem}
 \begin{proof}[Proof (computer-assisted)]
-Let $\varphi$ satisfy $r_4\varphi=P\varphi$ on the chain. Extend it to $2$, $3$ and two further points $B=1.761538\ldots$ and $E=2.901177\ldots$ by the lossless plans $B\to\{0,A,C\}$, $2\to\{1,C\}$, $E\to\{B,C,4\}$, $3\to\{2,4\}$, and make it linear in between. (From $B$ the middle bid leads to $A$, not back to $B$.) These plans give $L\varphi\le r_4\varphi$, and the largest value of $W/\varphi$ is $2.0581\ldots$, at $C$. Corollary~\ref{both}(a) gives the right-hand inequality. For the left-hand one, on each of the nine intervals between neighbouring points we solve the constraints of Lemma~\ref{dual} that should be tight for $(\lambda,a,b)$. Weak duality then holds with equality at both ends, so $\lambda=r_4\varphi$ on the interval. What remains is a finite list of strict inequalities between explicit algebraic numbers, including the slack in \eqref{slack} for $0\le\eps\le0.4$ and the starting inequality for $V_1$. All $355$ were verified in ball arithmetic. The polynomial was found by exact elimination and shown to be irreducible by exact factorisation.
-\end{proof}
+Let $\varphi$ satisfy $r_4\varphi=P\varphi$ on the chain. Extend it to $2$, $3$ and two further points $B=1.761537\ldots$ and $E=2.901177\ldots$ by the lossless plans $B\to\{0,A,C\}$, $2\to\{1,C\}$, $E\to\{B,C,4\}$, $3\to\{2,4\}$, and make it linear in between. (From $B$ the middle bid leads to $A$, not back to $B$.) Rounded to six places, this gives
+\begin{center}\small
+\begin{tabular}{c|cccccccc}
+$x$&$1$&$A$&$B$&$2$&$C$&$D$&$E$&$3$\\\hline
+$\varphi$&$0.870551$&$1$&$1.016811$&$1.252291$&$0.793921$&$0.792801$&$0.801044$&$0.948939$
+\end{tabular}
+\end{center}
+These plans give $L\varphi\le r_4\varphi$, and the largest value of $W/\varphi$ is $2.0581\ldots$, at $C$. Corollary~\ref{both}(a) gives the right-hand inequality. For the left-hand one, on each of the nine intervals between neighbouring points we solve the constraints of Lemma~\ref{dual} that should be tight for $(\lambda,a,b)$. At each end of the interval the plan above goes only to points where the constraint is tight, and $a>0$ or $b>0$ only where \eqref{P1} or \eqref{P2} is tight. So weak duality holds with equality at both ends, and $\lambda=r_4\varphi$ on the interval.
 
-The degree explains why one does not find $r_4$ by guessing: it has no formula as simple as the one for $m=3$.
+Two further constraints hold with equality, because the points $(2,\varphi(2))$, $(C,\varphi(C))$ and $(4,0)$ lie on one line. Indeed $\frac2{4-C}=\frac2{3-\sqrt3}=1+\frac1{\sqrt3}$, while
+\[
+r_4\varphi(2)=\bigl(1-\tfrac1{\sqrt3}\bigr)\varphi(1)+\tfrac1{\sqrt3}\varphi(C),\qquad
+r_4\varphi(C)=(2-\sqrt3)\varphi(1)+\tfrac{\sqrt3-1}2\varphi(C),
+\]
+and the first right-hand side is $1+\frac1{\sqrt3}$ times the second. So $\varphi(2)=\frac2{4-C}\varphi(C)$. This gives $a=0$ on $[E,3]$, and equality for bid $2$ at $C$ on $[3,4]$. Everything else is a finite list of strict inequalities between explicit algebraic numbers, including the slack in \eqref{slack} for $0\le\eps\le0.4$ and the starting inequality for $V_1$. All $355$ were verified in ball arithmetic. The polynomial was found by exact elimination and shown to be irreducible by exact factorisation.
+\end{proof}
 
 \section{Certified rates for up to seven bids}\label{sec:cert}
 
@@ -397,7 +428,7 @@ To obtain Table~\ref{tab:r} we computed an approximate eigenfunction in floating
 
 \section{Exact values for few rounds}
 
-$V_n$ is concave and piecewise linear, so it is determined by finitely many lines and kinks. We computed it exactly, in rational arithmetic, for $m=3$ and $n\le10$, $m=4$ and $n\le8$, and $m=5$ and $n\le5$. For each $n$ we store a \emph{certificate}: for every line, an opponent strategy that holds the insider to it, and at every kink an insider plan that attains it. A separate program checks the certificates using only exact fractions, and shares no code with the solver. Table~\ref{tab:values} gives some values.
+$V_n$ is concave and piecewise linear, so it is determined by finitely many lines and kinks. We computed it exactly, in rational arithmetic, for $m=3$ and $n\le10$, $m=4$ and $n\le8$, and $m=5$ and $n\le5$. For each $n$ we store a \emph{certificate}: for every line, an opponent mix that proves the bound in Lemma~\ref{cert}, and at every kink an insider plan that attains it. A separate program checks the certificates using only exact fractions, and shares no code with the solver. Table~\ref{tab:values} gives some values.
 
 \begin{table}[ht]\centering\small
 \begin{tabular}{c|cc|ccc|c}\toprule
@@ -415,13 +446,15 @@ $\infty$&$1$&$1$&$3/2$&$2$&$3/2$&$3$\\\bottomrule
 
 \section{Computer checks and the use of AI}
 
-Theorems~\ref{main}, \ref{exact}, \ref{eigen} and \ref{inf} do not depend on a computer. Proposition~\ref{three} uses a finite check in $\mathbb Q(\sqrt3)$, and Theorem~\ref{four} uses ball arithmetic and exact polynomial algebra from the FLINT library. Table~\ref{tab:r} and the certificates use exact fractions. As a separate test, we compared the two sides of Theorem~\ref{exact} on $2000$ random instances with $3\le m\le7$; they agreed to within $2\times10^{-14}$, and the identity visibly failed when $\eps$ was taken $40$ times too large. The code and certificates will be made public with this paper.
+Theorems~\ref{main}, \ref{exact}, \ref{eigen} and \ref{inf} do not depend on a computer. Proposition~\ref{three} uses a finite check in $\mathbb Q(\sqrt3)$, and Theorem~\ref{four} uses ball arithmetic and exact polynomial algebra from the FLINT library. Table~\ref{tab:r} and the certificates use exact fractions. As a separate test, we compared the two sides of Theorem~\ref{exact} on $2000$ random instances with $3\le m\le7$; they agreed to within $2\times10^{-14}$, and the identity visibly failed when $\eps$ was taken $40$ times too large. 
+
+\paragraph{Lean.} Most of the paper has also been checked in Lean~4, a program that verifies every step of a proof, with its library Mathlib. This covers Theorems~\ref{main}, \ref{exact} and \ref{eigen}, Lemmas~\ref{cert} to \ref{dual}, Lemma~\ref{start}, Corollary~\ref{both}, Propositions~\ref{strict}, \ref{three} and \ref{enclose}, the ranges in Table~\ref{tab:r}, and the fact that $V_n$ is the value of the $n$-round game. Theorem~\ref{eigen} was checked by a different proof, which avoids Schauder's theorem. The Lean proofs have no gaps and use only the three standard axioms. They do not cover Theorem~\ref{inf}, the chains for $5$ to $7$ bids, Theorem~\ref{four}, Table~\ref{tab:values}, or anything quoted from other papers. Lean checks the statements as they are written in Lean, so a reader still has to compare the definitions there with those given here. The code, certificates and Lean files accompany this paper.
 
 The proofs, code and text were developed with substantial help from Claude, an AI system made by Anthropic. The author is responsible for the content.
 
 \appendix
 \section{The polynomial for four bids}\label{app}
-The rate $r_4$ is a root of
+The rate $r_4$ is the only root in $(0.65,0.67)$ of
 \begin{align*}
 &2208x^{24}-6624x^{23}-39376x^{22}+27232x^{21}+241336x^{20}+307240x^{19}+48820x^{18}\\
 &-546456x^{17}-804788x^{16}+187720x^{15}+977914x^{14}+216088x^{13}-540240x^{12}\\
@@ -433,6 +466,7 @@ The rate $r_4$ is a root of
 \bibitem{AM} R.~J.~Aumann and M.~B.~Maschler, \emph{Repeated Games with Incomplete Information}, MIT Press, 1995.
 \bibitem{DMM} B.~De Meyer and A.~Marino, Continuous versus discrete market games, Cowles Foundation Discussion Paper 1535, 2005.
 \bibitem{DMS} B.~De Meyer and H.~Moussa Saley, On the strategic origin of Brownian motion in finance, \emph{Int.\ J.\ Game Theory} 31 (2003), 285--319.
+\bibitem{DKS} V.~Domansky, V.~Kreps and M.~Sandomirskaia, A survey on discrete bidding games with asymmetric information, \emph{Contrib.\ Game Theory Manag.} 6 (2013), 89--114.
 \bibitem{Dom} V.~Domansky, Repeated games with asymmetric information and random price fluctuations at finance markets, \emph{Int.\ J.\ Game Theory} 36 (2007), 241--257.
 \bibitem{Kreps09} V.~L.~Kreps, Repeated games simulating exchange auction and recursive sequences, \emph{J.\ Comput.\ Syst.\ Sci.\ Int.} 48 (2009), 604--615.
 \bibitem{Kreps19} V.~L.~Kreps, Bidding models and repeated games with incomplete information: a survey, \emph{Autom.\ Remote Control} 80 (2019), 362--379.
