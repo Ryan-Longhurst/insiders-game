@@ -2,7 +2,7 @@
 
 Uses only Python's built-in fractions. A certificate holds a trial function phi and the
 evidence for two inequalities, lo * phi <= L(phi) <= hi * phi, where L is the one-round
-operator described in the README. Those inequalities give lo <= r_m <= hi.
+operator described in DETAILS.md. Those inequalities give lo <= r_m <= hi.
 
 Beliefs are measured by x = m * p, so x runs from 0 to m. phi is given by its values at some
 nodes and is straight between them. It must be 0 at both ends, positive in between, and convex

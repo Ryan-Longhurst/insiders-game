@@ -106,7 +106,7 @@ The numbers are those in the paper dated December 2026. Files are in [`lean/Insi
 | **Table 2** and the numbers in that section | `Four.table2`, `Four.beliefs`, `Four.belief_decimals`, `Four.chance_decimals`, `Four.phi_table`, `Four.moves_top` | `Four/Chain.lean` | |
 | Proposition 18 | `proposition18` | `Main.lean` | for any Lipschitz ψ in 𝒦 that is at least a positive multiple of min(x, m−x) |
 | Certified rates, the certificates | `RateCert.rate` | `Certificate.lean` | any certificate that passes the check gives a two-sided bound |
-| **Table 3** | `values_three`, `values_four`, `values_five` | `Values/Table3.lean` | every entry; also the values quoted in the main README (`values_readme`) |
+| **Table 3** | `values_three`, `values_four`, `values_five` | `Values/Table3.lean` | every entry; also the values quoted in [DETAILS.md](DETAILS.md) (`values_readme`) |
 | The exact solutions at every belief | `exact3_1` to `exact3_10`, `exact4_1` to `exact4_8`, `exact5_1` to `exact5_5` | `Values/M3N1.lean` to `Values/M5N5.lean` | V_n is the lowest of a list of explicit lines |
 
 **A correction that came from this check.** An earlier draft stated Lemma 7 for every φ in 𝒦. That is false: φ must be Lipschitz, which is all the paper ever uses. Lean has a counterexample (`lemma7_needs_lipschitz`), and the paper now states the condition. Several proofs here are simpler than those in the paper. They are described in words in [`PROOF_NOTES.md`](lean/PROOF_NOTES.md).
