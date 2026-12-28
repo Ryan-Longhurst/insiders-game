@@ -2,9 +2,9 @@ name: lean
 
 on:
   push:
-    paths: ["lean/**", ".github/workflows/lean.yml"]
+    paths: ["lean/**", "scripts/verify_lean.sh", ".github/workflows/lean.yml"]
   pull_request:
-    paths: ["lean/**", ".github/workflows/lean.yml"]
+    paths: ["lean/**", "scripts/verify_lean.sh", ".github/workflows/lean.yml"]
   workflow_dispatch:
 
 permissions:
@@ -13,16 +13,16 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
-      - name: Install Lean, fetch Mathlib and check every proof
+      - name: Install Lean and fetch Mathlib
         uses: leanprover/lean-action@v1
         with:
           lake-package-directory: lean
-      - name: Only the three standard axioms are used
-        working-directory: lean
-        run: |
-          lake env lean AxiomCheck.lean | tee axioms.txt
-          test "$(grep -c 'depends on axioms' axioms.txt)" -ge 121
-          ! tr '\n' ' ' < axioms.txt | grep -oE '\[[^]]*\]' | tr -d '[]' | tr ',' '\n' | tr -d ' ' | grep -vxE 'propext|Classical.choice|Quot.sound'
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - name: Build, audit every declaration and replay the kernel
+        run: bash scripts/verify_lean.sh

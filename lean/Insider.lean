@@ -1,5 +1,5 @@
 /-
-The whole project. See README.md for the list of theorems and what they say.
+The whole project. See FORMALIZATION.md for the list of theorems and what they say.
 -/
 import Insider.Game
 import Insider.OneRound

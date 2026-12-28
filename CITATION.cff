@@ -1,8 +1,29 @@
 cff-version: 1.2.0
-message: "If you use this work, please cite it as below."
-title: "The insider's game: exact solutions and convergence rates"
+message: "If you use this work, please cite it as below and credit the original sources listed in AUDIT.md."
 type: software
+title: "The insider's game: exact solutions and convergence rates"
 authors:
   - family-names: "Longhurst"
     given-names: "Ryan"
-version: 0.1.0
+version: 1.0.0
+license: MIT
+keywords:
+  - game theory
+  - repeated games with incomplete information
+  - insider trading
+  - bidding games
+  - Lean 4
+  - formal verification
+  - reproducible research
+abstract: >-
+  The exact rate at which the value of a repeated bidding game with an insider
+  converges to its limit, with exact solutions for few rounds. Includes a paper,
+  Lean 4 proofs of all its theorems and tables, and reproducible checks.
+preferred-citation:
+  type: article
+  title: "How fast must an insider give the game away? The exact rate of convergence in repeated bidding games"
+  authors:
+    - family-names: "Longhurst"
+      given-names: "Ryan"
+  year: 2026
+  notes: "Not refereed"
